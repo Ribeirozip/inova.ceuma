@@ -1,0 +1,135 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * InovaCeuma 2026 — Design System
+ * Brand palette:
+ *   #012D72 deep institutional blue
+ *   #74B4DA light sky blue
+ *   #F9A926 innovation orange (accent)
+ *   #EBEBEB neutral surface
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 16px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-deep: var(--brand-deep);
+  --color-ink: var(--ink);
+  --color-surface: var(--surface);
+
+  --font-display: "Sora", "Inter", sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --shadow-glow: 0 30px 80px -30px color-mix(in oklab, var(--brand) 55%, transparent);
+  --shadow-soft: 0 1px 0 oklch(0 0 0 / 0.04), 0 12px 40px -20px oklch(0 0 0 / 0.12);
+}
+
+:root {
+  --radius: 1rem;
+
+  /* brand */
+  --brand: oklch(0.32 0.16 264);            /* #012D72 */
+  --brand-deep: oklch(0.24 0.13 264);
+  --brand-soft: oklch(0.78 0.09 240);       /* #74B4DA */
+  --accent-orange: oklch(0.78 0.16 70);     /* #F9A926 */
+  --ink: oklch(0.18 0.04 264);
+  --surface: oklch(0.96 0.005 240);         /* #EBEBEB-ish */
+
+  --background: oklch(0.995 0.002 240);
+  --foreground: var(--ink);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--ink);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--ink);
+
+  --primary: var(--brand);
+  --primary-foreground: oklch(0.99 0.01 240);
+  --secondary: var(--surface);
+  --secondary-foreground: var(--brand);
+  --muted: var(--surface);
+  --muted-foreground: oklch(0.45 0.03 264);
+  --accent: var(--accent-orange);
+  --accent-foreground: oklch(0.18 0.04 264);
+
+  --destructive: oklch(0.58 0.22 27);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.9 0.01 240);
+  --input: oklch(0.9 0.01 240);
+  --ring: var(--brand-soft);
+}
+
+.dark {
+  --background: oklch(0.18 0.04 264);
+  --foreground: oklch(0.98 0.005 240);
+  --card: oklch(0.22 0.05 264);
+  --card-foreground: oklch(0.98 0.005 240);
+  --popover: oklch(0.22 0.05 264);
+  --popover-foreground: oklch(0.98 0.005 240);
+  --primary: oklch(0.78 0.09 240);
+  --primary-foreground: oklch(0.18 0.04 264);
+  --secondary: oklch(0.26 0.05 264);
+  --secondary-foreground: oklch(0.98 0 0);
+  --muted: oklch(0.26 0.05 264);
+  --muted-foreground: oklch(0.72 0.02 240);
+  --accent: var(--accent-orange);
+  --accent-foreground: oklch(0.18 0.04 264);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: var(--brand-soft);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
+}
+
+@utility grid-bg {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--brand) 8%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--brand) 8%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@utility text-gradient-brand {
+  background-image: linear-gradient(100deg, var(--brand) 0%, var(--brand-soft) 50%, var(--accent-orange) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
